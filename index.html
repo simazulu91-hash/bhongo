@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Somvela Engineering | B-BBEE Level 1 | Engineering Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #E65100;
+            --primary-dark: #1a1a2e;
+            --primary-gray: #2d2d2d;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --sa-yellow: #FFB81C;
+            --sa-green: #00843D;
+            --sa-blue: #000C8A;
+            --sa-red: #DE3831;
+            --shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+
+        .logo p {
+            font-size: 0.65rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section with REAL project photo + SA flag overlay */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%), 
+                        url('https://i.postimg.cc/hvC2kXcF/IMG-20260615-WA0005.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        /* South African flag inspired overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.4) 0%,
+                rgba(255, 184, 28, 0.1) 20%,
+                rgba(0, 132, 61, 0.1) 40%,
+                rgba(0, 0, 0, 0.4) 60%,
+                rgba(222, 56, 49, 0.1) 80%,
+                rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.1s backwards;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-orange);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+            font-size: 0.9rem;
+        }
+
+        .hero-badge i {
+            font-size: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--primary-orange);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #bf360c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 81, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-orange);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* B-BBEE Banner */
+        .bbbee-banner {
+            background: linear-gradient(135deg, var(--sa-yellow) 0%, var(--sa-green) 100%);
+            color: var(--primary-dark);
+            text-align: center;
+            padding: 0.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bbbee-banner i {
+            margin: 0 5px;
+        }
+
+        /* Values Cards */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-gray);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        /* Services Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+        }
+
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.3rem 0;
+            color: var(--text-light);
+        }
+
+        .service-card li i {
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            color: var(--primary-orange);
+        }
+
+        /* Projects Section with REAL images */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-client {
+            color: var(--primary-orange);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        /* Capabilities Section */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 24px;
+        }
+
+        .capability-category h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .capability-category ul {
+            list-style: none;
+        }
+
+        .capability-category li {
+            padding: 0.4rem 0;
+            color: var(--text-light);
+        }
+
+        .capability-category li i {
+            color: var(--primary-orange);
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* Safety Section */
+        .safety-section {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+        }
+
+        .safety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .safety-item i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            width: 40px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .sa-flag-text {
+            color: var(--sa-yellow);
+        }
+
+        .creator {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            animation: softGlow 2s infinite;
+        }
+
+        @keyframes softGlow {
+            0% { opacity: 0.6; text-shadow: 0 0 0px var(--primary-orange);}
+            50% { opacity: 1; text-shadow: 0 0 3px var(--primary-orange);}
+            100% { opacity: 0.6; text-shadow: 0 0 0px var(--primary-orange);}
+        }
+
+        .creator a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: var(--shadow);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo img {
+                height: 40px;
+            }
+            .logo h2 {
+                font-size: 1rem;
+            }
+            .hero-badge {
+                font-size: 0.7rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- B-BBEE Banner -->
+<div class="bbbee-banner">
+    <i class="fas fa-certificate"></i> B-BBEE Level 1 Contributor | 100% South African Owned & Operated 
+    <i class="fas fa-heart" style="color: var(--sa-red);"></i> <i class="fas fa-flag" style="color: var(--sa-blue);"></i>
+</div>
+
+<nav>
+    <div class="logo">
+        <img src="https://i.postimg.cc/L8JWM3Jz/IMG-20260615-WA0003.jpg" alt="Somvela Engineering Logo">
+        <div>
+            <h2>SOMVELA ENGINEERING</h2>
+            <p>Engineering Excellence. Operational Performance.</p>
+        </div>
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-chart-line"></i> B-BBEE Level 1 | 100% SA Owned
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <h1>Engineering Excellence.<br>Operational Performance.<br>Proven Results.</h1>
+            <p>Specialist engineering, maintenance, and fabrication for South African mining and industrial sectors.</p>
+            <div>
+                <a href="#contact" class="btn">Get a Quote</a>
+                <a href="#projects" class="btn btn-outline">View Projects</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="values">
+    <div class="container">
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">The principles that guide everything we do</p>
+        <div class="values-grid">
+            <div class="value-card"><i class="fas fa-shield-alt"></i><h3>Safety First</h3><p>Zero harm commitment to all employees and stakeholders</p></div>
+            <div class="value-card"><i class="fas fa-check-circle"></i><h3>Quality</h3><p>Precision engineering and rigorous quality control</p></div>
+            <div class="value-card"><i class="fas fa-chart-line"></i><h3>Reliability</h3><p>On-time delivery, every time</p></div>
+            <div class="value-card"><i class="fas fa-microscope"></i><h3>Technical Excellence</h3><p>Expert solutions to complex challenges</p></div>
+            <div class="value-card"><i class="fas fa-smile"></i><h3>Client Satisfaction</h3><p>Building lasting partnerships</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive engineering solutions for industry</p>
+        <div class="services-grid">
+            <div class="service-card"><i class="fas fa-tools"></i><h3>Mechanical Maintenance</h3><ul><li><i class="fas fa-chevron-right"></i> Planned & Preventative Maintenance</li><li><i class="fas fa-chevron-right"></i> Breakdown Maintenance</li><li><i class="fas fa-chevron-right"></i> Equipment Repairs</li><li><i class="fas fa-chevron-right"></i> Mechanical Installations</li></ul></div>
+            <div class="service-card"><i class="fas fa-industry"></i><h3>Fabrication & Boilermaking</h3><ul><li><i class="fas fa-chevron-right"></i> Structural Steel Fabrication</li><li><i class="fas fa-chevron-right"></i> Chutes, Hoppers & Platforms</li><li><i class="fas fa-chevron-right"></i> Walkways & Conveyor Structures</li><li><i class="fas fa-chevron-right"></i> Welding & Modifications</li></ul></div>
+            <div class="service-card"><i class="fas fa-cogs"></i><h3>Industrial Projects</h3><ul><li><i class="fas fa-chevron-right"></i> Plant Installations & Relocations</li><li><i class="fas fa-chevron-right"></i> Dust Control Systems</li><li><i class="fas fa-chevron-right"></i> Process Improvements</li><li><i class="fas fa-chevron-right"></i> Conveyor Screw Fabrication</li></ul></div>
+            <div class="service-card"><i class="fas fa-calendar-alt"></i><h3>Shutdown Services</h3><ul><li><i class="fas fa-chevron-right"></i> Shutdown Planning & Execution</li><li><i class="fas fa-chevron-right"></i> Resource Mobilisation</li><li><i class="fas fa-chevron-right"></i> 24/7 Project Support</li><li><i class="fas fa-chevron-right"></i> Emergency Response</li></ul></div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">Project Portfolio</h2>
+        <p class="section-subtitle">Delivering excellence across South Africa's industrial sector</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://i.postimg.cc/hvC2kXcF/IMG-20260615-WA0005.jpg');"></div>
+                <div class="project-content">
+                    <div class="project-client">SA LITHIUM</div>
+                    <h3>Crushing Plant Installation & Improvements</h3>
+                    <p>Installation support, walkways, maintenance platforms, and dust suppression systems.</p>
+                    <div class="project-details"><strong>Challenge:</strong> Improve accessibility, safety & dust control<br><strong>Solution:</strong> Water spray suppression + structural walkways</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://i.postimg.cc/g0vNYSmL/IMG-20260615-WA0004.jpg');"></div>
+                <div class="project-content">
+                    <div class="project-client">STARK RESOURCES</div>
+                    <h3>Discharge Chutes & Base Plates</h3>
+                    <p>Fabrication and installation of 3 discharge chutes and 8 adjustable base plates.</p>
+                    <div class="project-details"><strong>Challenge:</strong> Material transfer reliability & alignment flexibility<br><strong>Solution:</strong> Custom-engineered chute systems</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://i.postimg.cc/yYtP04Ny/IMG-20260615-WA0006.jpg');"></div>
+                <div class="project-content">
+                    <div class="project-client">ROSSMIN</div>
+                    <h3>Dust Extraction System Rehabilitation</h3>
+                    <p>Complete rehabilitation and commissioning of impact crusher dust extraction system.</p>
+                    <div class="project-details"><strong>Challenge:</strong> Deteriorated system causing environmental concerns<br><strong>Solution:</strong> Mechanical repairs, structural restoration & commissioning</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://i.postimg.cc/9FRPm8B9/IMG-20260615-WA0007.jpg');"></div>
+                <div class="project-content">
+                    <div class="project-client">ROSSMIN</div>
+                    <h3>Ongoing Plant Maintenance</h3>
+                    <p>Day-to-day maintenance supporting reliability of critical plant equipment.</p>
+                    <div class="project-details"><strong>Scope:</strong> Preventative & breakdown maintenance, mechanical repairs, shutdown assistance</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img" style="background-image: url('https://i.postimg.cc/2yPZLYxQ/IMG-20260615-WA0008.jpg');"></div>
+                <div class="project-content">
+                    <div class="project-client">ADDITIONAL PROJECT</div>
+                    <h3>Structural Fabrication & Installation</h3>
+                    <p>Custom steel fabrication and on-site installation for industrial plant requirements.</p>
+                    <div class="project-details"><strong>Scope:</strong> Structural steel, platforms, walkways, quality assurance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="capabilities">
+    <div class="container">
+        <h2 class="section-title">Our Capabilities</h2>
+        <p class="section-subtitle">What we bring to every project</p>
+        <div class="capabilities-grid">
+            <div class="capability-category"><h3><i class="fas fa-tools"></i> Mechanical Maintenance</h3><ul><li><i class="fas fa-check"></i> Planned & Preventative Maintenance</li><li><i class="fas fa-check"></i> Breakdown Maintenance</li><li><i class="fas fa-check"></i> Equipment Repairs</li><li><i class="fas fa-check"></i> Mechanical Installations</li></ul></div>
+            <div class="capability-category"><h3><i class="fas fa-fire"></i> Fabrication & Boilermaking</h3><ul><li><i class="fas fa-check"></i> Structural Steel Fabrication</li><li><i class="fas fa-check"></i> Chutes, Hoppers & Platforms</li><li><i class="fas fa-check"></i> Walkways & Conveyor Structures</li><li><i class="fas fa-check"></i> Welding & Modifications</li></ul></div>
+            <div class="capability-category"><h3><i class="fas fa-industry"></i> Industrial Projects</h3><ul><li><i class="fas fa-check"></i> Plant Installations & Relocations</li><li><i class="fas fa-check"></i> Dust Control Systems</li><li><i class="fas fa-check"></i> Process Improvements</li><li><i class="fas fa-check"></i> Conveyor Screw Fabrication</li></ul></div>
+            <div class="capability-category"><h3><i class="fas fa-calendar-alt"></i> Shutdown Services</h3><ul><li><i class="fas fa-check"></i> Shutdown Planning & Execution</li><li><i class="fas fa-check"></i> Resource Mobilisation</li><li><i class="fas fa-check"></i> 24/7 Project Support</li><li><i class="fas fa-check"></i> Emergency Response</li></ul></div>
+        </div>
+    </div>
+</section>
+
+<section class="safety-section">
+    <div class="container">
+        <h2 class="section-title" style="color: white;">Health, Safety & Quality</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Integrated into every project we execute</p>
+        <div class="safety-grid">
+            <div class="safety-item"><i class="fas fa-clipboard-list"></i><h3>Risk Assessments</h3></div>
+            <div class="safety-item"><i class="fas fa-hard-hat"></i><h3>PPE Compliance</h3></div>
+            <div class="safety-item"><i class="fas fa-chalkboard-user"></i><h3>Toolbox Talks</h3></div>
+            <div class="safety-item"><i class="fas fa-file-alt"></i><h3>Safe Work Procedures</h3></div>
+            <div class="safety-item"><i class="fas fa-search"></i><h3>Quality Inspections</h3></div>
+            <div class="safety-item"><i class="fas fa-chart-line"></i><h3>Continuous Improvement</h3></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Ready to discuss your next project?</p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><br>KwaMadlala Location, Ward 15<br>Umzumbe, KwaZulu-Natal</div></div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><div><strong>Mobile</strong><br>079 192 8658<br>063 497 2748</div></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><br>SomvelaEngineering@gmail.com</div></div>
+            </div>
+            <div class="contact-form">
+                <form action="https://formspree.io/f/xpwqjvvl" method="POST">
+                    <div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Your Email" required></div>
+                    <div class="form-group"><input type="text" name="phone" placeholder="Phone Number"></div>
+                    <div class="form-group"><textarea rows="4" name="message" placeholder="Tell us about your project..." required></textarea></div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Somvela Engineering & Maintenance (Pty) Ltd. All Rights Reserved.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">🇿🇦 Proudly South African - B-BBEE Level 1 Contributor 🇿🇦</p>
+    <div class="creator">
+        ✨ Created with <i class="fas fa-heart" style="color: #E65100;"></i> by <a href="#">DeonSima</a> ✨
+    </div>
+</footer>
+
+<a href="https://wa.me/27791928658?text=Hi%20Somvela%20Engineering%2C%20I'm%20interested%20in%20your%20services" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span>Chat with us</span>
+</a>
+
+<script>
+    function toggleMenu() {
+        document.querySelector('.nav-links').classList.toggle('active');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+                document.querySelector('.nav-links')?.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
